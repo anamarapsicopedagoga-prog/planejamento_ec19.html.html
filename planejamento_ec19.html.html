@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeamento Pedagógico Interativo - EC 19 de Taguatinga</title>
+    <!-- Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-card {
+                border: 1px solid #e2e8f0 !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- CABEÇALHO DO PAINEL -->
+    <header class="bg-gradient-to-r from-teal-700 via-emerald-800 to-cyan-900 text-white shadow-xl no-print">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">2º Ano - Vespertino</span>
+                        <span class="text-emerald-300 font-semibold">Ano Letivo 2026</span>
+                    </div>
+                    <h1 class="text-3xl font-extrabold tracking-tight mt-2">Escola Classe 19 de Taguatinga</h1>
+                    <p class="text-teal-100 mt-1 text-sm md:text-base">Planeamento Bimestral Integrado • 2º Bimestre (30/04 a 10/07 — 50 Dias Letivos)</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="window.print()" class="bg-white/10 hover:bg-white/20 text-white font-medium px-4 py-2.5 rounded-lg border border-white/20 transition-all flex items-center gap-2 text-sm shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        Imprimir Planeamento
+                    </button>
+                    <button onclick="resetarProgresso()" class="bg-rose-600 hover:bg-rose-700 text-white font-medium px-4 py-2.5 rounded-lg transition-all flex items-center gap-2 text-sm shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17m0 0V5"/></svg>
+                        Limpar Progresso
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTADORES DE AULAS EM TEMPO REAL -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <p class="text-teal-100 text-xs uppercase tracking-wider font-semibold">Dias Letivos Previstos</p>
+                        <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <p class="text-3xl font-bold mt-1 text-white">50 dias</p>
+                    <p class="text-xs text-teal-200 mt-1">Período: 30/04 a 10/07</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <p class="text-teal-100 text-xs uppercase tracking-wider font-semibold">Total Aulas Matemática</p>
+                        <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 11h.01M12 7h.01M15 11h.01M15 7h.01M12 14h.01M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"/></svg>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <p class="text-3xl font-bold text-white" id="mat-count">0</p>
+                        <p class="text-sm text-teal-200">/ 72 dadas</p>
+                    </div>
+                    <!-- Barra de progresso -->
+                    <div class="w-full bg-teal-950 rounded-full h-1.5 mt-2">
+                        <div id="mat-progress" class="bg-emerald-400 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <p class="text-teal-100 text-xs uppercase tracking-wider font-semibold">Total Aulas Ciências</p>
+                        <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <p class="text-3xl font-bold text-white" id="cienc-count">0</p>
+                        <p class="text-sm text-teal-200">/ 30 dadas</p>
+                    </div>
+                    <div class="w-full bg-teal-950 rounded-full h-1.5 mt-2">
+                        <div id="cienc-progress" class="bg-teal-400 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <p class="text-teal-100 text-xs uppercase tracking-wider font-semibold">Progresso Global</p>
+                        <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <p class="text-3xl font-bold mt-1 text-white" id="geral-percentage">0%</p>
+                    <p class="text-xs text-teal-200 mt-1">Semanas concluídas: <span id="weeks-done">0/11</span></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABAS DE NAVEGAÇÃO -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-8 overflow-x-auto py-4">
+                <button onclick="switchTab('cronograma')" id="tab-cronograma" class="tab-btn text-teal-600 border-teal-600 border-b-2 font-semibold px-1 pb-1 text-sm whitespace-nowrap flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                    Cronograma Bimestral
+                </button>
+                <button onclick="switchTab('horarios')" id="tab-horarios" class="tab-btn text-slate-500 hover:text-slate-700 font-medium px-1 pb-1 text-sm whitespace-nowrap flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Grade Horária Oficial (Vespertino)
+                </button>
+                <button onclick="switchTab('atividades')" id="tab-atividades" class="tab-btn text-slate-500 hover:text-slate-700 font-medium px-1 pb-1 text-sm whitespace-nowrap flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    Estratégias: Atividades em Papel
+                </button>
+                <button onclick="switchTab('coordenacao')" id="tab-coordenacao" class="tab-btn text-slate-500 hover:text-slate-700 font-medium px-1 pb-1 text-sm whitespace-nowrap flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    Apoio da Coordenação Pedagógica
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CORPO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+
+        <!-- CONTEÚDO 1: CRONOGRAMA INTERATIVO -->
+        <section id="content-cronograma" class="tab-content block">
+            <!-- BUSCA E INFORMAÇÕES GERAIS -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 no-print">
+                <div class="w-full lg:w-1/3 relative">
+                    <input type="text" id="searchTerm" onkeyup="filtrarSemanas()" placeholder="Procurar por assunto, competência ou recurso..." class="w-full bg-white border border-slate-300 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                    <span class="text-sm font-medium text-slate-500 mr-2">Filtros Rápidos:</span>
+                    <button onclick="filtrarDisciplina('todos')" id="filter-todos" class="filter-btn bg-teal-100 text-teal-800 font-semibold px-3 py-1.5 rounded-full text-xs transition-all">Todos os Componentes</button>
+                    <button onclick="filtrarDisciplina('mat')" id="filter-mat" class="filter-btn bg-slate-200 text-slate-700 hover:bg-slate-300 px-3 py-1.5 rounded-full text-xs transition-all">Matemática</button>
+                    <button onclick="filtrarDisciplina('cienc')" id="filter-cienc" class="filter-btn bg-slate-200 text-slate-700 hover:bg-slate-300 px-3 py-1.5 rounded-full text-xs transition-all">Ciências</button>
+                </div>
+            </div>
+
+            <!-- TIMELINE SEMANAL -->
+            <div class="space-y-6" id="semanas-container">
+                
+                <!-- SEMANA 1 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="1">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 1</span>
+                                <span class="text-slate-500 text-sm font-medium">30/04 a 01/05 • 2 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Acolhimento & Alinhamento de Metas</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(1, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Bloco Matemática -->
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">2 aulas estimadas (Terça)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Agrupamentos & Diagnóstico Pedagógico</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Dinâmica de acolhida e levantamento dos conhecimentos matemáticos prévios.</li>
+                                <li>• Introdução prática aos agrupamentos de objetos até 999 (sistema numérico inicial).</li>
+                            </ul>
+                        </div>
+                        <!-- Bloco Ciências -->
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">0 aulas regulares nesta semana</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Introdução ao Tema Bimestral</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Conversa em roda sobre os seres vivos e as plantas no ambiente da escola.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 2 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="2">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 2</span>
+                                <span class="text-slate-500 text-sm font-medium">04/05 a 08/05 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Sistemas de Troca e Agrupamento & Seres Vivos</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(2, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Estruturação de Quantidades</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Agrupamentos e desagrupamentos de quantidades de 10 em 10 até ao limite de 999.</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Jogo "Nunca Dez" utilizando cubinhos e barras do Material Dourado para simular o valor de troca decimal.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Características dos Seres Vivos (Tamanho e Forma)</p>
+                            <p class="text-[10px] text-teal-700 font-bold uppercase mt-1">Habilidade: EF02CI04</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Descrever características físicas (tamanho, forma, fases da vida) de plantas e animais cotidianos.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Aula de observação e mapeamento de formigas, plantas e pequenos insetos na área verde da escola.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 3 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="3">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 3</span>
+                                <span class="text-slate-500 text-sm font-medium">11/05 a 15/05 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Quadro do Valor de Lugar & Classificação de Sementes</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(3, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Escrita Numérica & Valor Posicional (Q.V.L.)</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Conceito de Unidade, Dezena e Centena no quadro posicional estruturado.</li>
+                                <li>• Leitura e escrita por extenso de valores até três ordens de grandeza.</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Jogo de envelopes com cartões coloridos para representar as ordens decimais de maneira dinâmica.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Cores e Ciclos de Vida na Natureza</p>
+                            <p class="text-[10px] text-teal-700 font-bold uppercase mt-1">Habilidade: EF02CI04</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Identificação das diferentes cores, tonalidades e do ciclo reprodutivo básico dos organismos observáveis.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Atividade de recolha sistemática de folhas e sementes do parque para montagem do catálogo de cores natural.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 4 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="4">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 4</span>
+                                <span class="text-slate-500 text-sm font-medium">18/05 a 22/05 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Comparação Numérica & Habitats Biológicos</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(4, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Comparação de Valores (Maior, Menor e Estar Entre)</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Noção matemática de ordenação crescente e decrescente através de retas numéricas.</li>
+                                <li>• Comparação simples de ordem de magnitude até 999.</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Jogo de trilha com dados gigantes focado nas noções de "antecessor", "sucessor" e "estar entre".</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Ambientes e Adaptações no Meio Biológico</p>
+                            <p class="text-[10px] text-teal-700 font-bold uppercase mt-1">Habilidade: EF02CI04</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Analisar a sobrevivência de espécies no seu habitat e os motivos da adequação biológica.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Produção do primeiro desenho técnico detalhado com o mapa conceptual de um habitat animal de livre escolha.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 5 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="5">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 5</span>
+                                <span class="text-slate-500 text-sm font-medium">25/05 a 29/05 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Composição de Valores & Energia Solar</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(5, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Composição e Decomposição no Sistema Decimal</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Identificação de ordens de magnitude por meio da escrita aditiva (Exemplo: 354 = 300 + 50 + 4).</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Desafios rápidos com blocos lógicos e ábacos de pino para estruturação posicional.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">O Sol como Fonte Primária de Energia e Vida</p>
+                            <p class="text-[10px] text-teal-700 font-bold uppercase mt-1">Habilidade: EF02CI05</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Noções da radiação do Sol no desenvolvimento da vida orgânica planetária.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Plantio prático do teste de germinação de grãos de feijão sob condições controladas de luz solar e hidratação.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 6 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="6">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 6</span>
+                                <span class="text-slate-500 text-sm font-medium">01/06 a 05/06 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Pensamento Algébrico & Água como Recurso Vital</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(6, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Sequências Repetitivas e Recursivas</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Reconhecimento e estruturação de padrões regulares de repetição e crescimento de sequências lógicas.</li>
+                                <li>• Descobrir números ocultos e lacunas em sequências dadas pelos professores.</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Atividade de elaboração de sequências com contas coloridas e blocos de encaixar.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">A Água como Fluido Fundamental à Vida</p>
+                            <p class="text-[10px] text-teal-700 font-bold uppercase mt-1">Habilidade: EF02CI05</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• A hidratação e o papel metabólico estrutural da água no desenvolvimento dos vegetais e dos animais.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Dia 5 do teste — Primeiro registo detalhado de medição e análise visual da planta de feijão.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 7 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="7">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 7</span>
+                                <span class="text-slate-500 text-sm font-medium">08/06 a 12/06 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Fatos Fundamentais da Adição & Fotossíntese Prática</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(7, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Fatos Fundamentais da Operação de Adição</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Compreensão do conceito de somar focado em estratégias personalizadas de cálculo mental simples.</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Atividade interativa "Bingo dos Fatos Rápidos" (professor dita problemas como "20+30" e alunos marcam na cartela).</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Ação Conjunta de Água e Luz nos Tecidos Vegetais</p>
+                            <p class="text-[10px] text-teal-700 font-bold uppercase mt-1">Habilidade: EF02CI05</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Analisar os efeitos negativos diretos de privação hídrica e solar em vegetais.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Dia 10 do teste — Medir e desenhar comparando o grupo de controlo (água + luz) com o grupo em privação de luz solar.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 8 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="8">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 8</span>
+                                <span class="text-slate-500 text-sm font-medium">15/06 a 19/06 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Situações-Problema Complexas & Relatórios Finais</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(8, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Resolução de Problemas: Juntar e Acrescentar</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Situações-problema quotidianas aplicando estratégias próprias de raciocínio.</li>
+                                <li>• Representação gráfica em formato pictórico e escrita algorítmica.</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Atividade de contação de histórias com criação de minimercado simulado em sala.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Estruturação e Conclusão das Observações do Feijoeiro</p>
+                            <p class="text-[10px] text-teal-700 font-bold uppercase mt-1">Habilidade: EF02CI05</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Conclusões e anotações científicas sobre as necessidades vitais observadas nos vasos.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Conclusão final com registo em papel de relatórios visuais sobre o que ocorreu com os feijoeiros privados de água e luz.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 9 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="9">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 9</span>
+                                <span class="text-slate-500 text-sm font-medium">22/06 a 26/06 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Cálculo de Subtração & Divulgação Científica</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(9, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Fatos Fundamentais da Subtração</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Noção de retirar, comparar e completar com estratégias diversas de cálculo mental estruturado.</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Dinâmica com cartelas e cartas de ação contendo subtrações de resposta rápida.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Revisão Integrada e Painel das Descobertas</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Retomar conceitos estruturais estudados sobre o ciclo dos seres vivos, plantas e insumos necessários.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Montagem de mural coletivo com os diários científicos de germinação da turma para divulgação na escola.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 10 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="10">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 10</span>
+                                <span class="text-slate-500 text-sm font-medium">29/06 a 03/07 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Geometria Espacial e Plana & Avaliações Finais</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(10, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Formas Geométricas Espaciais & Planas</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Identificação de sólidos (cubo, paralelepípedo, esfera, cilindro, cone) no espaço escolar quotidiano.</li>
+                                <li>• Relação de semelhanças e contrastes com formas planas (quadrado, círculo, triângulo, retângulo).</li>
+                                <li>• <strong class="text-emerald-700 font-semibold">Matemática Lúdica (Segunda):</strong> Oficina de modelagem com plasticina construindo sólidos geométricos.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Sistematização de Notas e Autoavaliação</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Instrumento de avaliação bimestral integrada com conteúdos trabalhados de ciências naturais.</li>
+                                <li>• <strong class="text-teal-700 font-semibold">Laboratório de Ciências (Sexta):</strong> Autoavaliação orientada sobre o comprometimento nos cuidados e anotações do laboratório.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEMANA 11 -->
+                <div class="semana-card bg-white rounded-xl shadow-md border border-slate-200 p-6 print-card transition-all hover:border-teal-300" data-semana="11">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-100 pb-4 mb-4 gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded">SEMANA 11</span>
+                                <span class="text-slate-500 text-sm font-medium">06/07 a 10/07 • 5 Dias Letivos</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mt-1">Tratamento de Dados & Recuperação Bimestral</h3>
+                        </div>
+                        <div class="flex items-center gap-3 no-print">
+                            <label class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="semana-checkbox w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" onchange="toggleSemana(11, this)">
+                                <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Semana Concluída</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="disciplina-bloco border-l-4 border-emerald-500 pl-4" data-type="mat">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Matemática</span>
+                                <span class="text-xs text-slate-500 font-semibold">7 aulas (6 Reg. + 1 Lúdica)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Leitura e Construção de Gráficos e Tabelas</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Recolher dados da própria turma e representar em tabelas e gráficos simples de barras verticais.</li>
+                                <li>• Revisões para fechamento de lacunas de aprendizagem do bimestre e lançamento de relatórios.</li>
+                            </ul>
+                        </div>
+                        <div class="disciplina-bloco border-l-4 border-teal-500 pl-4" data-type="cienc">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase bg-teal-100 text-teal-800 px-2 py-0.5 rounded">Ciências</span>
+                                <span class="text-xs text-slate-500 font-semibold">3 aulas (2 Reg. + 1 Lab)</span>
+                            </div>
+                            <p class="font-bold text-slate-800 text-sm">Recuperação Paralela e Encerramento</p>
+                            <ul class="text-xs text-slate-600 space-y-2 mt-2 leading-relaxed">
+                                <li>• Recuperação orientada com as crianças necessitando de reforço conceptual sobre biologia/plantas.</li>
+                                <li>• Organização das pastas de portfólios finais e entrega pedagógica para as famílias.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTEÚDO 2: GRADE HORÁRIA DETALHADA -->
+        <section id="content-horarios" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-6 print-card">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Grade Horária Oficial — 2º Ano A Vespertino (2026)</h2>
+                    <p class="text-slate-500 text-sm mt-1">Conforme extraído e mapeado do cronograma oficial da escola.</p>
+                </div>
+
+                <!-- TABELA DE HORÁRIOS -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider border-b border-slate-300">
+                                <th class="p-4 border-r border-slate-200">Horário</th>
+                                <th class="p-4 border-r border-slate-200 bg-emerald-50">Segunda-feira</th>
+                                <th class="p-4 border-r border-slate-200 bg-teal-50">Terça-feira</th>
+                                <th class="p-4 border-r border-slate-200 bg-emerald-50">Quarta-feira</th>
+                                <th class="p-4 border-r border-slate-200 bg-slate-50">Quinta-feira</th>
+                                <th class="p-4 bg-teal-50">Sexta-feira</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-slate-200">
+                            <!-- Café da Manhã -->
+                            <tr class="bg-amber-50/50">
+                                <td class="p-4 font-semibold text-slate-600 border-r border-slate-200">13h00 às 13h25</td>
+                                <td colspan="5" class="p-4 text-center font-bold text-amber-800 uppercase tracking-wide">Acolhida & Entrada de Turno</td>
+                            </tr>
+                            <!-- Aula 1 -->
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-600 border-r border-slate-200">13h25 às 14h20</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-50/20 text-slate-500 font-medium">Informática</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-100 text-emerald-900 font-bold">Matemática (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 bg-teal-100 text-teal-900 font-bold">Ciências (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 text-slate-500">Reag. Mat.</td>
+                                <td class="p-4 bg-emerald-50 text-slate-500">Matemática (Reg.)</td>
+                            </tr>
+                            <!-- Aula 2 -->
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-600 border-r border-slate-200">14h20 às 15h15</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-500 text-white font-extrabold">Mat. Lúdica (Lúd.)</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-100 text-emerald-900 font-bold">Matemática (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 bg-teal-100 text-teal-900 font-bold">Ciências (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 text-slate-500">Reag. Mat.</td>
+                                <td class="p-4 text-slate-500">Matemática (Reg.)</td>
+                            </tr>
+                            <!-- Lanche / Intervalo -->
+                            <tr class="bg-sky-50/50">
+                                <td class="p-4 font-semibold text-slate-600 border-r border-slate-200">15h15 às 15h40</td>
+                                <td colspan="5" class="p-4 text-center font-bold text-sky-800 uppercase tracking-wide">Lanche & Recreio de Convivência</td>
+                            </tr>
+                            <!-- Aula 3 -->
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-600 border-r border-slate-200">15h40 às 16h35</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-100 text-emerald-900 font-bold">Matemática (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 text-slate-500">Cult. Foco</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-100 text-emerald-900 font-bold">Matemática (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 text-slate-500">Conta +</td>
+                                <td class="p-4 bg-teal-600 text-white font-extrabold">Ciências Lab (Lab)</td>
+                            </tr>
+                            <!-- Aula 4 -->
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-600 border-r border-slate-200">16h35 às 17h30</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-100 text-emerald-900 font-bold">Matemática (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 text-slate-500">Cidadania</td>
+                                <td class="p-4 border-r border-slate-200 bg-emerald-100 text-emerald-900 font-bold">Matemática (Reg.)</td>
+                                <td class="p-4 border-r border-slate-200 text-slate-500">Conta +</td>
+                                <td class="p-4 text-slate-500">Ed. Física</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTEÚDO 3: DICAS E ESTRATÉGIAS - ATIVIDADES EM FOLHA -->
+        <section id="content-atividades" class="tab-content hidden">
+            <!-- CARDS DE RECOMENDAÇÕES GERAIS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-emerald-50 to-white rounded-xl shadow-md border border-emerald-100 p-6 print-card">
+                    <div class="bg-emerald-100 text-emerald-800 w-10 h-10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-800">Aparência e Estrutura</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">Use fontes legíveis de tamanho grande (<strong class="text-emerald-700">mínimo 12px a 14px</strong>), de preferência sem serifa. O espaçamento deve ser amplo para permitir escritas grandes e cursivas sem frustrações para a criança.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-sky-50 to-white rounded-xl shadow-md border border-sky-100 p-6 print-card">
+                    <div class="bg-sky-100 text-sky-800 w-10 h-10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-800">Recursos de Imagens</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">Alunos do 2º Ano dependem muito do visual. Insira representações realistas ou ícones das quantidades, desenhos de apoio para problemas e divisões em quadrantes geométricos bem delimitados.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-teal-50 to-white rounded-xl shadow-md border border-teal-100 p-6 print-card">
+                    <div class="bg-teal-100 text-teal-800 w-10 h-10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-800">Nomenclaturas Ativas</h3>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">Em vez de apenas exercícios operacionais abstratos, estruture textos com lacunas curtas, caixas de palavras e exercícios de ligação para impulsionar a alfabetização científica em conjunto.</p>
+                </div>
+            </div>
+
+            <!-- PREVIEWS DE ESTRUTURA DE ATIVIDADES -->
+            <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-6 print-card">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">Modelos Práticos de Estrutura de Folhas</h2>
+                    <p class="text-slate-500 text-sm mt-1">Veja abaixo exemplos ideais de diagramação de folhas para copiar e aplicar em sala.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Modelo de Matemática: Q.V.L e Problemas -->
+                    <div class="border border-slate-200 rounded-xl p-6 bg-slate-50 relative overflow-hidden">
+                        <span class="absolute top-4 right-4 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">MODELO DE MATEMÁTICA</span>
+                        <h4 class="font-bold text-slate-800 text-sm mb-4">Diagramação Ideal: Atividade de Adição & Trocas</h4>
+                        
+                        <!-- Simulação de Cabeçalho -->
+                        <div class="border-2 border-dashed border-slate-300 rounded p-3 mb-4 bg-white text-[10px] text-slate-400">
+                            NOME: _________________________________________ DATA: ___/___/2026<br>
+                            TURMA: 2º ANO VESPERTINO • PROF: ___________________________________
+                        </div>
+
+                        <!-- Enunciado Amplo -->
+                        <div class="mb-4">
+                            <p class="text-xs font-semibold text-slate-700 leading-relaxed flex items-center gap-2">
+                                <span class="bg-emerald-100 text-emerald-800 w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px]">1</span>
+                                Escreve o número que está representado no quadro e decompõe-o:
+                            </p>
+                        </div>
+
+                        <!-- Símbolos do Material Dourado -->
+                        <div class="flex items-center gap-4 bg-white p-3 rounded-lg border border-slate-200 mb-4 justify-center">
+                            <!-- Cubo Centena -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-10 h-10 border border-emerald-500 bg-emerald-50 rounded flex items-center justify-center text-[10px] font-bold text-emerald-800">100</div>
+                                <span class="text-[9px] text-slate-500 mt-1">1 Placa (C)</span>
+                            </div>
+                            <span class="text-slate-400">+</span>
+                            <!-- Barras Dezena -->
+                            <div class="flex gap-1">
+                                <div class="w-2 h-10 bg-emerald-200 border border-emerald-500 rounded"></div>
+                                <div class="w-2 h-10 bg-emerald-200 border border-emerald-500 rounded"></div>
+                                <div class="w-2 h-10 bg-emerald-200 border border-emerald-500 rounded"></div>
+                            </div>
+                            <span class="text-[9px] text-slate-500 mt-1">3 Barras (D)</span>
+                            <span class="text-slate-400">+</span>
+                            <!-- Cubinhos Unidade -->
+                            <div class="grid grid-cols-2 gap-1">
+                                <div class="w-2 h-2 bg-emerald-300 border border-emerald-600"></div>
+                                <div class="w-2 h-2 bg-emerald-300 border border-emerald-600"></div>
+                                <div class="w-2 h-2 bg-emerald-300 border border-emerald-600"></div>
+                                <div class="w-2 h-2 bg-emerald-300 border border-emerald-600"></div>
+                            </div>
+                            <span class="text-[9px] text-slate-500 mt-1">4 Cubos (U)</span>
+                        </div>
+
+                        <!-- Quadro de ordens estruturado com amplas margens para escrita -->
+                        <div class="grid grid-cols-3 gap-2 max-w-xs mx-auto text-center mb-4">
+                            <div class="border border-slate-300 rounded bg-white">
+                                <div class="bg-slate-100 text-[10px] font-bold py-1 border-b border-slate-200 text-slate-600">CENTENA (C)</div>
+                                <div class="py-3 text-lg font-bold text-emerald-800">___</div>
+                            </div>
+                            <div class="border border-slate-300 rounded bg-white">
+                                <div class="bg-slate-100 text-[10px] font-bold py-1 border-b border-slate-200 text-slate-600">DEZENA (D)</div>
+                                <div class="py-3 text-lg font-bold text-emerald-800">___</div>
+                            </div>
+                            <div class="border border-slate-300 rounded bg-white">
+                                <div class="bg-slate-100 text-[10px] font-bold py-1 border-b border-slate-200 text-slate-600">UNIDADE (U)</div>
+                                <div class="py-3 text-lg font-bold text-emerald-800">___</div>
+                            </div>
+                        </div>
+
+                        <!-- Espaço de Escrita de Decomposição -->
+                        <div class="bg-white p-3 rounded border border-slate-200 text-xs text-slate-500">
+                            <strong>ESCREVE POR EXTENSO:</strong><br>
+                            <span class="text-slate-300">_______________________________________________________________</span>
+                        </div>
+                    </div>
+
+                    <!-- Modelo de Ciências: Diário de Bordo -->
+                    <div class="border border-slate-200 rounded-xl p-6 bg-slate-50 relative overflow-hidden">
+                        <span class="absolute top-4 right-4 bg-teal-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">MODELO DE CIÊNCIAS</span>
+                        <h4 class="font-bold text-slate-800 text-sm mb-4">Diagramação Ideal: Diário de Germinação do Feijão</h4>
+
+                        <!-- Simulação de Cabeçalho -->
+                        <div class="border-2 border-dashed border-slate-300 rounded p-3 mb-4 bg-white text-[10px] text-slate-400">
+                            MINHA PLANTAÇÃO DE FEIJÃO • DIÁRIO DE OBSERVAÇÃO INDIVIDUAL
+                        </div>
+
+                        <!-- Enunciado Amplo -->
+                        <div class="mb-4">
+                            <p class="text-xs font-semibold text-slate-700 leading-relaxed flex items-center gap-2">
+                                <span class="bg-teal-100 text-teal-800 w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px]">1</span>
+                                Desenha como está a tua semente de feijão hoje:
+                            </p>
+                        </div>
+
+                        <!-- Quadrantes Amplos para Desenho do Aluno -->
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="border border-slate-300 rounded-lg p-3 bg-white flex flex-col items-center">
+                                <span class="text-[10px] font-extrabold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">PLANTA NA LUZ (Grupo Controlo)</span>
+                                <div class="w-full h-24 border border-dashed border-slate-200 rounded mt-2 flex items-center justify-center text-xs text-slate-300">
+                                    [ Espaço Amplo para o Desenho ]
+                                </div>
+                                <span class="text-[9px] text-slate-400 mt-2">Altura estimada: ______ cm</span>
+                            </div>
+
+                            <div class="border border-slate-300 rounded-lg p-3 bg-white flex flex-col items-center">
+                                <span class="text-[10px] font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">PLANTA NO ESCURO (Falta de Luz)</span>
+                                <div class="w-full h-24 border border-dashed border-slate-200 rounded mt-2 flex items-center justify-center text-xs text-slate-300">
+                                    [ Espaço Amplo para o Desenho ]
+                                </div>
+                                <span class="text-[9px] text-slate-400 mt-2">Altura estimada: ______ cm</span>
+                            </div>
+                        </div>
+
+                        <!-- Opções Visuais Adaptadas para crianças lerem sozinhas -->
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <p class="text-[10px] font-bold text-slate-600 mb-2">QUE RECURSOS O TEU FEIJÃO RECEBEU HOJE?</p>
+                            <div class="flex justify-around text-xs">
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-teal-600 focus:ring-teal-500">
+                                    <span>Água 💧</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-teal-600 focus:ring-teal-500">
+                                    <span>Luz Solar ☀️</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-teal-600 focus:ring-teal-500">
+                                    <span>Terra Nutritiva 🌱</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTEÚDO 4: APOIO DA COORDENAÇÃO PEDAGÓGICA -->
+        <section id="content-coordenacao" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-6 print-card">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Diretrizes para a Coordenação Pedagógica</h2>
+                    <p class="text-slate-500 text-sm mt-1">Instrumento estratégico para acompanhar e auxiliar os docentes da EC 19 a otimizar o planeamento.</p>
+                </div>
+
+                <!-- CHECKLIST INTERATIVO DA COORDENAÇÃO -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                            Ações Periódicas do Coletivo Pedagógico
+                        </h3>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-3 bg-slate-50 hover:bg-slate-100 p-3 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="coord-checkbox mt-1 w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500" onchange="salvarCoordState()">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">Sincronização Lúdica Semanal</p>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Garantir que a aula de Matemática Lúdica (Segunda) reforce diretamente o tópico teórico ensinado na semana anterior.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 bg-slate-50 hover:bg-slate-100 p-3 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="coord-checkbox mt-1 w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500" onchange="salvarCoordState()">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">Acompanhamento de Diários de Laboratório</p>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Verificar se as aulas práticas de laboratório de Ciências (Sexta) estão a ser registadas no "Diário de Bordo do Feijoeiro" impresso.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 bg-slate-50 hover:bg-slate-100 p-3 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="coord-checkbox mt-1 w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500" onchange="salvarCoordState()">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">Auditoria Mensal dos Portfólios</p>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Reunir as pastas físicas individuais com as folhas de atividades propostas organizadas de forma linear e limpa.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 bg-slate-50 hover:bg-slate-100 p-3 rounded-lg cursor-pointer transition-all">
+                                <input type="checkbox" class="coord-checkbox mt-1 w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500" onchange="salvarCoordState()">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">Avaliações Integradas e Fechamento de Notas</p>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Otimizar os tempos na Semana 10 e 11 para que o professor realize a revisão paralela com foco nos alunos com lacunas conceituais.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- RECURSOS EXCLUSIVOS DE APOIO -->
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                            Metas e Códigos da BNCC no Bimestre
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Toda coordenação deve assegurar que os planos docentes atendam formalmente ao currículo. No 2º Bimestre, o foco principal de monitorização está estruturado nas seguintes competências-chave:
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <span class="bg-emerald-100 text-emerald-800 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">MATEMÁTICA</span>
+                                <p class="text-xs font-bold text-slate-700 mt-1">Consolidação do Sistema de Numeração Decimal</p>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Agrupamento e decomposição de centenas, dezenas e unidades, além dos factos básicos de somas e subtrações.</p>
+                            </div>
+
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <span class="bg-teal-100 text-teal-800 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">CIÊNCIAS (EF02CI04)</span>
+                                <p class="text-xs font-bold text-slate-700 mt-1">Mapeamento Biológico e Fases da Vida</p>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Observação direta do ecossistema imediato e classificação de plantas e insetos pela forma, cor e tamanho.</p>
+                            </div>
+
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <span class="bg-teal-100 text-teal-800 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">CIÊNCIAS (EF02CI05)</span>
+                                <p class="text-xs font-bold text-slate-700 mt-1">Análise de Fatores Limitantes</p>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Compreender a necessidade integrada de água e radiação solar para a vida e reprodução vegetal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-800 text-slate-400 py-6 mt-12 border-t border-slate-700 text-center text-xs no-print">
+        <p>© 2026 Escola Classe 19 de Taguatinga • Painel de Planeamento Pedagógico Bimestral</p>
+        <p class="mt-1">Desenvolvido como ferramenta de suporte interativo à coordenação e corpo docente do 2º Ano.</p>
+    </footer>
+
+    <!-- CONTROLOS INTERATIVOS EM JAVASCRIPT -->
+    <script>
+        // Total de aulas estimadas para o período
+        let totalAulasMat = 72;
+        let totalAulasCienc = 30;
+
+        // Recupera o estado de conclusão guardado ou inicializa um novo
+        let checklistState = JSON.parse(localStorage.getItem('ec19_checklist_v2')) || {};
+        let coordChecklistState = JSON.parse(localStorage.getItem('ec19_coord_checklist_v2')) || [];
+
+        window.onload = function() {
+            carregarChecklist();
+            carregarCoordState();
+            calcularProgressoGeral();
+        }
+
+        // Alternar entre as abas principais
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('block'));
+            
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`content-${tabName}`).classList.add('block');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-teal-600', 'border-teal-600', 'border-b-2', 'font-semibold');
+                btn.classList.add('text-slate-500', 'font-medium');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('text-teal-600', 'border-teal-600', 'border-b-2', 'font-semibold');
+            activeBtn.classList.remove('text-slate-500', 'font-medium');
+        }
+
+        // Filtragem por disciplina na timeline
+        function filtrarDisciplina(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-100', 'text-teal-800', 'font-semibold');
+                btn.classList.add('bg-slate-200', 'text-slate-700');
+            });
+
+            const activeBtn = document.getElementById(`filter-${type}`);
+            activeBtn.classList.add('bg-teal-100', 'text-teal-800', 'font-semibold');
+            activeBtn.classList.remove('bg-slate-200', 'text-slate-700');
+
+            document.querySelectorAll('.semana-card').forEach(card => {
+                const blocos = card.querySelectorAll('.disciplina-bloco');
+                let matches = 0;
+
+                blocos.forEach(bloco => {
+                    if (type === 'todos' || bloco.getAttribute('data-type') === type) {
+                        bloco.style.display = 'block';
+                        matches++;
+                    } else {
+                        bloco.style.display = 'none';
+                    }
+                });
+
+                if (matches > 0) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Pesquisa dinâmica por texto digitado
+        function filtrarSemanas() {
+            const query = document.getElementById('searchTerm').value.toLowerCase();
+            document.querySelectorAll('.semana-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Ativação e persistência do estado das semanas
+        function toggleSemana(num, checkbox) {
+            checklistState[num] = checkbox.checked;
+            localStorage.setItem('ec19_checklist_v2', JSON.stringify(checklistState));
+            calcularProgressoGeral();
+        }
+
+        function carregarChecklist() {
+            document.querySelectorAll('.semana-checkbox').forEach((cb, idx) => {
+                const weekNum = idx + 1;
+                if (checklistState[weekNum]) {
+                    cb.checked = true;
+                }
+            });
+        }
+
+        function carregarCoordState() {
+            document.querySelectorAll('.coord-checkbox').forEach((cb, idx) => {
+                if (coordChecklistState[idx]) {
+                    cb.checked = true;
+                }
+            });
+        }
+
+        function salvarCoordState() {
+            let state = [];
+            document.querySelectorAll('.coord-checkbox').forEach((cb) => {
+                state.push(cb.checked);
+            });
+            localStorage.setItem('ec19_coord_checklist_v2', JSON.stringify(state));
+        }
+
+        // Atualização e cálculo dos medidores de progresso
+        function calcularProgressoGeral() {
+            let totalSemanas = 11;
+            let concluidas = 0;
+
+            for (let i = 1; i <= totalSemanas; i++) {
+                if (checklistState[i]) {
+                    concluidas++;
+                }
+            }
+
+            let aulasMatMinistradas = 0;
+            let aulasCiencMinistradas = 0;
+
+            if (checklistState[1]) {
+                aulasMatMinistradas += 2;
+                aulasCiencMinistradas += 0;
+            }
+            for (let i = 2; i <= 11; i++) {
+                if (checklistState[i]) {
+                    aulasMatMinistradas += 7;
+                    aulasCiencMinistradas += 3;
+                }
+            }
+
+            // Define valores na interface
+            document.getElementById('mat-count').innerText = aulasMatMinistradas;
+            document.getElementById('cienc-count').innerText = aulasCiencMinistradas;
+
+            let pctMat = (aulasMatMinistradas / totalAulasMat) * 100;
+            let pctCienc = (aulasCiencMinistradas / totalAulasCienc) * 100;
+
+            document.getElementById('mat-progress').style.width = `${pctMat}%`;
+            document.getElementById('cienc-progress').style.width = `${pctCienc}%`;
+
+            let progressoGeral = Math.round((concluidas / totalSemanas) * 100);
+            document.getElementById('geral-percentage').innerText = `${progressoGeral}%`;
+            document.getElementById('weeks-done').innerText = `${concluidas}/${totalSemanas}`;
+        }
+
+        // Repor o progresso total para novos planejamentos
+        function resetarProgresso() {
+            const confirmacao = confirm("Deseja mesmo limpar todo o progresso de aulas ministradas?");
+            if (confirmacao) {
+                checklistState = {};
+                coordChecklistState = [];
+                localStorage.removeItem('ec19_checklist_v2');
+                localStorage.removeItem('ec19_coord_checklist_v2');
+                
+                document.querySelectorAll('.semana-checkbox').forEach(cb => cb.checked = false);
+                document.querySelectorAll('.coord-checkbox').forEach(cb => cb.checked = false);
+                
+                calcularProgressoGeral();
+            }
+        }
+    </script>
+</body>
+</html>
